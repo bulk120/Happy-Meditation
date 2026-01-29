@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Meditation | Find Inner Peace</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #8BC6A4;
+            --primary-dark: #6BA889;
+            --secondary: #F5E6D3;
+            --accent: #D4A574;
+            --text: #333333;
+            --light-text: #666666;
+            --white: #FFFFFF;
+            --light-bg: #FAF9F7;
+            --border: #E8E4E0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--light-bg);
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            line-height: 1.3;
+            color: var(--text);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            color: var(--primary);
+            font-size: 28px;
+            margin-right: 10px;
+        }
+
+        .logo h1 {
+            font-size: 24px;
+            color: var(--primary-dark);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        nav ul li a.active {
+            color: var(--primary);
+        }
+
+        nav ul li a.active::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary);
+            bottom: -5px;
+            left: 0;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.8)), url('https://images.unsplash.com/photo-1506126613408-eca07ce68773?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: var(--light-text);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: 2px solid var(--primary);
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--primary);
+        }
+
+        /* Page Content */
+        .page-content {
+            padding: 80px 0;
+            min-height: 60vh;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .page-title h2 {
+            font-size: 36px;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+        }
+
+        .page-title p {
+            color: var(--light-text);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Contact Info */
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .contact-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            width: 300px;
+            transition: transform 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .contact-icon {
+            font-size: 32px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+            padding-right: 20px;
+        }
+
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 25px;
+            color: var(--white);
+        }
+
+        .footer-column p, .footer-column a {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: var(--white);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Policy Content */
+        .policy-content {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .policy-section {
+            margin-bottom: 30px;
+        }
+
+        .policy-section h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--primary-dark);
+        }
+
+        .policy-section p {
+            margin-bottom: 15px;
+            color: var(--light-text);
+        }
+
+        .policy-section ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+            color: var(--light-text);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            nav {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+                display: none;
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                padding: 20px 0;
+            }
+
+            nav ul li {
+                margin: 0;
+            }
+
+            nav ul li a {
+                display: block;
+                padding: 15px 20px;
+            }
+
+            .hero {
+                padding: 80px 0;
+            }
+
+            .hero h2 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .page-content {
+                padding: 60px 0;
+            }
+
+            .policy-content {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-spa"></i>
+                </div>
+                <h1>Happy Meditation</h1>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="#privacy-policy" id="privacyLink">Privacy Policy</a></li>
+                    <li><a href="#terms" id="termsLink">Terms & Conditions</a></li>
+                    <li><a href="#contact" id="contactLink">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="content">
+        <!-- Home Section -->
+        <section id="home">
+            <div class="hero">
+                <div class="container">
+                    <h2>Find Your Inner Peace</h2>
+                    <p>Welcome to Happy Meditation, your sanctuary for mindfulness and tranquility. We offer guided meditation sessions to help you reduce stress, improve focus, and enhance overall well-being.</p>
+                    <a href="#contact" class="btn" id="contactBtn">Start Your Journey</a>
+                </div>
+            </div>
+
+            <div class="page-content">
+                <div class="container">
+                    <div class="page-title">
+                        <h2>Welcome to Happy Meditation</h2>
+                        <p>Discover the transformative power of meditation with our guided sessions, breathing exercises, and mindfulness practices.</p>
+                    </div>
+                    
+                    <div class="contact-info">
+                        <div class="contact-card">
+                            <div class="contact-icon">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <h3>Founder</h3>
+                            <p>Kritti Ruia</p>
+                        </div>
+                        
+                        <div class="contact-card">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <h3>Phone</h3>
+                            <p>9007953232</p>
+                        </div>
+                        
+                        <div class="contact-card">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <h3>Email</h3>
+                            <p>happymeditation123@gmail.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Privacy Policy Section (Hidden by default) -->
+        <section id="privacy-policy" class="page-content" style="display: none;">
+            <div class="container">
+                <div class="page-title">
+                    <h2>Privacy Policy</h2>
+                    <p>Your privacy is important to us. This policy outlines how we handle your information.</p>
+                </div>
+                
+                <div class="policy-content">
+                    <div class="policy-section">
+                        <h3>Information We Collect</h3>
+                        <p>We collect information you provide directly to us, such as when you sign up for our meditation sessions, contact us, or participate in our events. This may include:</p>
+                        <ul>
+                            <li>Your name and contact information</li>
+                            <li>Payment information for session bookings</li>
+                            <li>Your meditation preferences and goals</li>
+                            <li>Communication records between you and Happy Meditation</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="policy-section">
+                        <h3>How We Use Your Information</h3>
+                        <p>We use the information we collect to:</p>
+                        <ul>
+                            <li>Provide, maintain, and improve our meditation services</li>
+                            <li>Process your transactions and send related information</li>
+                            <li>Respond to your comments and questions</li>
+                            <li>Send you technical notices and support messages</li>
+                            <li>Communicate with you about products, services, and events</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="policy-section">
+                        <h3>Information Sharing</h3>
+                        <p>We do not sell, trade, or otherwise transfer your personally identifiable information to outside parties except as described in this policy. This does not include trusted third parties who assist us in operating our website, conducting our business, or servicing you, so long as those parties agree to keep this information confidential.</p>
+                    </div>
+                    
+                    <div class="policy-section">
+                        <h3>Data Security</h3>
+                        <p>We implement appropriate technical and organizational security measures to protect your personal information against accidental or unlawful destruction, loss, change, or damage. However, no internet transmission is ever completely secure or error-free.</p>
+                    </div>
+                    
+                    <div class="policy-section">
+                        <h3>Contact Us</h3>
+                        <p>If you have any questions about this Privacy Policy, please contact us at happymeditation123@gmail.com or call 9007953232.</p>
+                    </div>
+                    
+                    <p><em>Last updated: June 2023</em></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Terms & Conditions Section (Hidden by default) -->
+        <section id="terms" class="page-content" style="display: none;">
+            <div class="container">
+                <div class="page-title">
+                    <h2>Terms & Conditions</h2>
+                    <p>Please read these terms and conditions carefully before using our services.</p>
+                </div>
+                
+                <div class="policy-content">
+                    <div class="policy-section">
+                        <h3>Acceptance of Terms</h3>
+                        <p>By accessing and using Happy Meditation's services, you accept and agree to be bound by the terms and provision of this agreement. If you do not agree to these terms, please do not use our services.</p>
+                    </div>
+                    
+                    <div class="policy-section">
+                        <h3>Services Description</h3>
+                        <p>Happy Meditation provides guided meditation sessions, mindfulness training, and wellness resources. Our services are intended for personal use and are not a substitute for professional medical advice, diagnosis, or treatment.</p>
+                    </div>
+                    
+                    <div class="policy-section">
+                        <h3>User Responsibilities</h3>
+                        <p>As a user of our services, you agree to:</p>
+                        <ul>
+                            <li>Provide accurate and complete information when registering</li>
+                            <li>Maintain the confidentiality of your account credentials</li>
+                            <li>Use the services only for lawful purposes</li>
+                            <li>Not reproduce, duplicate, copy, sell, or exploit any portion of our services without express written permission</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="policy-section">
+                        <h3>Payment and Refunds</h3>
+                        <p>Some of our services require payment. Payments are processed through secure third-party payment processors. Refund policies vary by service and are outlined at the time of purchase. Generally, refunds are provided within 7 days of purchase if you're unsatisfied with our services.</p>
+                    </div>
+                    
+                    <div class="policy-section">
+                        <h3>Cancellation Policy</h3>
+                        <p>You may cancel scheduled meditation sessions up to 24 hours in advance for a full refund. Cancellations made less than 24 hours before the session may be subject to a cancellation fee.</p>
+                    </div>
+                    
+                    <div class="policy-section">
+                        <h3>Limitation of Liability</h3>
+                        <p>Happy Meditation shall not be liable for any indirect, incidental, special, consequential, or punitive damages resulting from your use of or inability to use our services. Our total liability for any claim arising out of or relating to our services shall not exceed the amount you paid for the service.</p>
+                    </div>
+                    
+                    <div class="policy-section">
+                        <h3>Changes to Terms</h3>
+                        <p>We reserve the right to modify these terms at any time. We will notify users of any changes by posting the new terms on this page. Your continued use of our services after such changes constitutes acceptance of the new terms.</p>
+                    </div>
+                    
+                    <p><em>Last updated: June 2023</em></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section (Hidden by default) -->
+        <section id="contact" class="page-content" style="display: none;">
+            <div class="container">
+                <div class="page-title">
+                    <h2>Contact Us</h2>
+                    <p>Get in touch with us for meditation sessions, inquiries, or support.</p>
+                </div>
+                
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3>Founder</h3>
+                        <p>Kritti Ruia</p>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h3>Phone</h3>
+                        <p>9007953232</p>
+                        <p><em>Available 9 AM - 7 PM, Monday to Saturday</em></p>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3>Email</h3>
+                        <p>happymeditation123@gmail.com</p>
+                        <p><em>We respond within 24 hours</em></p>
+                    </div>
+                </div>
+                
+                <div class="policy-content" style="margin-top: 50px;">
+                    <h3 style="text-align: center; margin-bottom: 30px;">Send Us a Message</h3>
+                    
+                    <form id="contactForm" style="max-width: 600px; margin: 0 auto;">
+                        <div style="margin-bottom: 20px;">
+                            <label for="name" style="display: block; margin-bottom: 8px; font-weight: 500;">Your Name</label>
+                            <input type="text" id="name" style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 5px; font-family: 'Poppins', sans-serif;" required>
+                        </div>
+                        
+                        <div style="margin-bottom: 20px;">
+                            <label for="email" style="display: block; margin-bottom: 8px; font-weight: 500;">Your Email</label>
+                            <input type="email" id="email" style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 5px; font-family: 'Poppins', sans-serif;" required>
+                        </div>
+                        
+                        <div style="margin-bottom: 20px;">
+                            <label for="message" style="display: block; margin-bottom: 8px; font-weight: 500;">Your Message</label>
+                            <textarea id="message" rows="5" style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 5px; font-family: 'Poppins', sans-serif;" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Happy Meditation</h3>
+                    <p>Your sanctuary for mindfulness and tranquility. We offer guided meditation sessions to help you reduce stress, improve focus, and enhance overall well-being.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <a href="#home" id="footerHomeLink">Home</a>
+                    <a href="#privacy-policy" id="footerPrivacyLink">Privacy Policy</a>
+                    <a href="#terms" id="footerTermsLink">Terms & Conditions</a>
+                    <a href="#contact" id="footerContactLink">Contact Us</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-user" style="margin-right: 10px;"></i> Kritti Ruia</p>
+                    <p><i class="fas fa-phone" style="margin-right: 10px;"></i> 9007953232</p>
+                    <p><i class="fas fa-envelope" style="margin-right: 10px;"></i> happymeditation123@gmail.com</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Happy Meditation. All rights reserved.</p>
+                <p>Designed with <i class="fas fa-heart" style="color: #ff6b6b;"></i> for mindfulness and peace</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+            mobileMenuBtn.innerHTML = mainNav.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Navigation between sections
+        const homeSection = document.getElementById('home');
+        const privacySection = document.getElementById('privacy-policy');
+        const termsSection = document.getElementById('terms');
+        const contactSection = document.getElementById('contact');
+        
+        // Navigation links
+        const privacyLink = document.getElementById('privacyLink');
+        const termsLink = document.getElementById('termsLink');
+        const contactLink = document.getElementById('contactLink');
+        const contactBtn = document.getElementById('contactBtn');
+        
+        // Footer links
+        const footerHomeLink = document.getElementById('footerHomeLink');
+        const footerPrivacyLink = document.getElementById('footerPrivacyLink');
+        const footerTermsLink = document.getElementById('footerTermsLink');
+        const footerContactLink = document.getElementById('footerContactLink');
+        
+        // Function to show a specific section and hide others
+        function showSection(section) {
+            // Hide all sections
+            homeSection.style.display = 'none';
+            privacySection.style.display = 'none';
+            termsSection.style.display = 'none';
+            contactSection.style.display = 'none';
+            
+            // Show the requested section
+            section.style.display = 'block';
+            
+            // Update active nav link
+            updateActiveNav(section.id);
+            
+            // Close mobile menu if open
+            if (mainNav.classList.contains('active')) {
+                mainNav.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+        }
+        
+        // Function to update active navigation link
+        function updateActiveNav(activeId) {
+            // Remove active class from all nav links
+            const navLinks = document.querySelectorAll('nav ul li a');
+            navLinks.forEach(link => link.classList.remove('active'));
+            
+            // Add active class to the appropriate link
+            let activeLink;
+            if (activeId === 'home') activeLink = document.querySelector('nav ul li a[href="index.html"]');
+            else if (activeId === 'privacy-policy') activeLink = privacyLink;
+            else if (activeId === 'terms') activeLink = termsLink;
+            else if (activeId === 'contact') activeLink = contactLink;
+            
+            if (activeLink) activeLink.classList.add('active');
+        }
+        
+        // Set up event listeners for navigation links
+        privacyLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            showSection(privacySection);
+        });
+        
+        termsLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            showSection(termsSection);
+        });
+        
+        contactLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            showSection(contactSection);
+        });
+        
+        contactBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            showSection(contactSection);
+        });
+        
+        // Footer links
+        footerHomeLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            showSection(homeSection);
+        });
+        
+        footerPrivacyLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            showSection(privacySection);
+        });
+        
+        footerTermsLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            showSection(termsSection);
+        });
+        
+        footerContactLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            showSection(contactSection);
+        });
+        
+        // Handle contact form submission
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            // In a real application, you would send this data to a server
+            // For this demo, we'll just show an alert
+            alert(`Thank you, ${name}! Your message has been received. We will contact you at ${email} soon.`);
+            
+            // Reset the form
+            contactForm.reset();
+        });
+        
+        // Check if there's a hash in the URL and show appropriate section
+        window.addEventListener('load', () => {
+            const hash = window.location.hash;
+            
+            if (hash === '#privacy-policy') {
+                showSection(privacySection);
+            } else if (hash === '#terms') {
+                showSection(termsSection);
+            } else if (hash === '#contact') {
+                showSection(contactSection);
+            } else {
+                showSection(homeSection);
+            }
+        });
+    </script>
+</body>
+</html>
